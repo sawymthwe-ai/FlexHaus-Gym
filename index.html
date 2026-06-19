@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Second First Class — FlexHaus Gym</title>
+  <meta name="description" content="You tried FlexHaus once. This time, we'll show you what you missed. Claim your complimentary Second First Class." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #1A1A2E;
+      background: #FAF8F5;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    h1, h2, h3 { line-height: 1.2; font-weight: 800; letter-spacing: -0.02em; }
+    h1 { font-size: 2.2rem; }
+    h2 { font-size: 1.6rem; margin-bottom: 16px; }
+    h3 { font-size: 1.15rem; font-weight: 600; }
+    p { margin-bottom: 16px; }
+    .text-large { font-size: 1.15rem; line-height: 1.7; }
+    .text-small { font-size: 0.875rem; }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-block;
+      background: #E8593C;
+      color: #fff;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 16px 36px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      text-align: center;
+      min-height: 52px;
+      line-height: 1.2;
+    }
+    .btn:hover, .btn:focus { background: #d44a2e; transform: scale(1.02); }
+    .btn:active { transform: scale(0.98); }
+    .btn-block { width: 100%; }
+
+    /* ===== SECTION COMMON ===== */
+    section { padding: 60px 0; }
+    .section-heading {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .section-heading h2 { margin-bottom: 8px; }
+    .section-heading p { color: #5a5a72; font-size: 1.05rem; }
+
+    /* ===== ANIMATIONS ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: linear-gradient(135deg, #1A1A2E 0%, #2a2a4a 100%);
+      color: #fff;
+      padding: 80px 0 60px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 2.6rem;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #FAF8F5 0%, #E8593C 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.8);
+      max-width: 540px;
+      margin: 0 auto 28px;
+      line-height: 1.7;
+    }
+    .hero .btn { margin-top: 4px; }
+
+    /* ===== PLACEHOLDER IMAGE ===== */
+    .placeholder-img {
+      background: #e0ddd9;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7a7a8a;
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 40px 20px;
+      min-height: 180px;
+      width: 100%;
+    }
+    .placeholder-img.circle {
+      width: 120px;
+      height: 120px;
+      min-height: 120px;
+      border-radius: 50%;
+      padding: 10px;
+      flex-shrink: 0;
+    }
+
+    /* ===== EMPATHY BRIDGE ===== */
+    .empathy { background: #fff; }
+
+    /* ===== SOCIAL PROOF ===== */
+    .proof { background: #fff; }
+    .proof-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .proof-card {
+      background: #FAF8F5;
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .proof-card .content { flex: 1; }
+    .proof-card h3 { margin-bottom: 4px; color: #E8593C; }
+    .proof-card .meta { font-size: 0.8rem; color: #8a8a9a; margin-bottom: 8px; }
+    .proof-card p { font-size: 0.95rem; margin-bottom: 0; color: #3a3a4e; }
+    .proof-stat {
+      background: linear-gradient(135deg, #1A1A2E, #2a2a4a);
+      color: #fff;
+      border-radius: 16px;
+      padding: 32px 28px;
+      text-align: center;
+      margin-top: 28px;
+    }
+    .proof-stat .number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #E8593C;
+      display: block;
+    }
+    .proof-stat p { margin-bottom: 0; font-size: 1rem; }
+
+    /* ===== OFFER ===== */
+    .offer { background: linear-gradient(135deg, #FAF8F5 0%, #f0ece4 100%); }
+    .offer-list {
+      list-style: none;
+      margin: 24px 0;
+    }
+    .offer-list li {
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 1.02rem;
+    }
+    .offer-list li:last-child { border-bottom: none; }
+    .offer-list .check {
+      color: #E8593C;
+      font-weight: 800;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .offer-value {
+      background: #1A1A2E;
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px 24px;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 20px;
+    }
+    .offer-value span { color: #E8593C; }
+
+    /* ===== FORM ===== */
+    .booking { background: #fff; }
+    .form-card {
+      background: #FAF8F5;
+      border-radius: 16px;
+      padding: 32px 28px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: #1A1A2E;
+    }
+    .form-group .required::after {
+      content: " *";
+      color: #E8593C;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid #e0ddd9;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      background: #fff;
+      color: #1A1A2E;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #E8593C;
+    }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-group .error-msg {
+      color: #E8593C;
+      font-size: 0.8rem;
+      margin-top: 4px;
+      display: none;
+    }
+    .form-group.invalid input,
+    .form-group.invalid textarea {
+      border-color: #E8593C;
+    }
+    .form-group.invalid .error-msg { display: block; }
+    .form-note { font-size: 0.8rem; color: #8a8a9a; text-align: center; margin-top: 12px; }
+
+    /* ===== WHAT TO EXPECT ===== */
+    .expect { background: #FAF8F5; }
+    .expect-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .expect-step {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px 24px;
+    }
+    .expect-step .num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #E8593C;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .expect-step .content { flex: 1; }
+    .expect-step .content h3 { font-size: 1rem; margin-bottom: 2px; }
+    .expect-step .content p { font-size: 0.9rem; color: #5a5a72; margin-bottom: 0; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #1A1A2E;
+      color: rgba(255,255,255,0.7);
+      padding: 40px 0;
+      text-align: center;
+    }
+    footer p { margin-bottom: 4px; font-size: 0.9rem; }
+    footer .brand { font-weight: 700; color: #fff; font-size: 1.1rem; }
+    footer .social-links { margin-top: 16px; display: flex; gap: 20px; justify-content: center; }
+    footer .social-links a { color: rgba(255,255,255,0.6); font-size: 0.9rem; transition: color 0.2s; }
+    footer .social-links a:hover { color: #E8593C; }
+
+    /* ===== THANK YOU MODAL ===== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 24px;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 20px;
+      padding: 48px 36px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      animation: modalIn 0.3s ease;
+    }
+    @keyframes modalIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .modal-box .icon {
+      font-size: 3rem;
+      margin-bottom: 16px;
+    }
+    .modal-box h2 { margin-bottom: 12px; }
+    .modal-box p { color: #5a5a72; font-size: 1rem; }
+    .modal-box .btn { margin-top: 24px; }
+
+    /* ===== STICKY CTA (mobile) ===== */
+    .sticky-cta {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #1A1A2E;
+      padding: 12px 20px;
+      z-index: 900;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+    }
+    .sticky-cta .btn { margin: 0; font-size: 1rem; padding: 14px 24px; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 767px) {
+      h1 { font-size: 1.8rem; }
+      h2 { font-size: 1.35rem; }
+      .container { padding: 0 20px; }
+      section { padding: 48px 0; }
+      .hero { min-height: 70vh; padding: 60px 0 50px; }
+      .hero h1 { font-size: 2rem; }
+      .hero p { font-size: 1.05rem; }
+      .proof-card { flex-direction: column; align-items: center; text-align: center; }
+      .placeholder-img.circle { width: 100px; height: 100px; min-height: 100px; }
+      .form-card { padding: 24px 20px; }
+      .expect-step { padding: 16px 18px; }
+      .modal-box { padding: 36px 24px; }
+    }
+
+    @media (min-width: 768px) {
+      .hero h1 { font-size: 3.2rem; }
+      .hero p { font-size: 1.2rem; }
+      .proof-grid { flex-direction: row; flex-wrap: wrap; }
+      .proof-card { flex: 1 1 calc(50% - 12px); }
+      .proof-card:last-child:nth-child(odd) { flex: 1 1 100%; }
+    }
+
+    @media (min-width: 1024px) {
+      .proof-card { flex: 1 1 calc(33.33% - 16px); }
+      .proof-card:last-child:nth-child(odd) { flex: 1 1 calc(33.33% - 16px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== STICKY CTA (mobile) ===== -->
+  <div class="sticky-cta" id="stickyCta">
+    <div class="container">
+      <a href="#booking" class="btn btn-block">Claim Your Fresh Start</a>
+    </div>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <h1>Your Second First Class</h1>
+      <p>You tried FlexHaus once. This time, we'll show you the gym our members fell in love with.</p>
+      <a href="#booking" class="btn">Claim Your Fresh Start</a>
+    </div>
+  </section>
+
+  <!-- ===== EMPATHY BRIDGE ===== -->
+  <section class="empathy fade-in" id="empathy">
+    <div class="container">
+      <p class="text-large">We know what you're probably thinking.</p>
+      <p>That first class can feel like walking into a party where everyone already knows each other. The equipment is unfamiliar. The vibe feels established. The workout kicks your butt. And it's easy to walk away thinking "maybe this isn't for me."</p>
+      <p>We get it. We've thought about you since you visited.</p>
+      <p>Here's the truth: one class is not enough to know FlexHaus. It's like judging a book by its first page. The real FlexHaus &mdash; the one our members talk about at dinner, the one they drag their friends to, the one that becomes part of their week &mdash; that FlexHaus reveals itself over time.</p>
+      <p>We'd love a second chance to show you what you missed.</p>
+      <p><strong>No pressure. No judgment. Just a great workout with people who remember what it felt like to walk through those doors for the first time.</strong></p>
+    </div>
+  </section>
+
+  <!-- ===== SOCIAL PROOF ===== -->
+  <section class="proof fade-in" id="proof">
+    <div class="container">
+      <div class="section-heading">
+        <h2>From one-timers to regulars</h2>
+        <p>Real members who almost didn't come back. Here's why they're glad they did.</p>
+      </div>
+
+      <div class="proof-grid">
+        <!-- Anna -->
+        <div class="proof-card">
+          <div class="placeholder-img circle">[Anna's photo]</div>
+          <div class="content">
+            <h3>Anna, 34</h3>
+            <div class="meta">Member since 2024</div>
+            <p>"I signed up for a trial, took one class, and convinced myself I wasn't 'fit enough' for a place like FlexHaus. A month later, a coach called me. Just a friendly check-in. I came back out of guilt. Now I'm here four times a week and I've stopped apologizing for taking up space."</p>
+          </div>
+        </div>
+
+        <!-- James -->
+        <div class="proof-card">
+          <div class="placeholder-img circle">[James's photo]</div>
+          <div class="content">
+            <h3>James, 28</h3>
+            <div class="meta">Member since 2025</div>
+            <p>"My first class destroyed me. I couldn't walk properly for three days. I figured that was the norm. When I finally came back, the coach adjusted every exercise to my level. Nobody cared that I was modifying. I realized the first time was just me being too proud to scale back."</p>
+          </div>
+        </div>
+
+        <!-- Elena -->
+        <div class="proof-card">
+          <div class="placeholder-img circle">[Elena's photo]</div>
+          <div class="content">
+            <h3>Elena, 45</h3>
+            <div class="meta">Member since 2023</div>
+            <p>"I walked in, did the class, walked out, and told myself I'd come back next week. Six months passed. When I finally returned, the front desk person remembered my name. That small thing changed everything. I've been coming twice a week ever since. Not because I have to. Because I want to."</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="proof-stat">
+        <span class="number">87%</span>
+        <p>of members who come back for a second class stay for 6+ months. The hardest part is walking through the door the second time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== OFFER ===== -->
+  <section class="offer fade-in" id="offer">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Your Fresh Start Includes</h2>
+        <p>Everything you need to feel at home, on us.</p>
+      </div>
+
+      <ul class="offer-list">
+        <li>
+          <span class="check">&#10003;</span>
+          <span><strong>A complimentary class</strong>, on us. No strings, no hidden fees.</span>
+        </li>
+        <li>
+          <span class="check">&#10003;</span>
+          <span><strong>A 15-minute goal-setting session</strong> with a coach. Tell us what you want. We'll build the path.</span>
+        </li>
+        <li>
+          <span class="check">&#10003;</span>
+          <span><strong>A FlexHaus buddy</strong> &mdash; a real member who'll meet you at the door, show you around, and help you feel at home.</span>
+        </li>
+        <li>
+          <span class="check">&#10003;</span>
+          <span><strong>Access to the FlexHaus member app</strong> with schedules, booking, and your progress dashboard.</span>
+        </li>
+      </ul>
+
+      <div class="offer-value">
+        Total value: <span>€120</span>. Yours free.
+      </div>
+
+      <p style="text-align:center;margin-top:20px;color:#5a5a72;font-size:0.95rem;">
+        Why free? Because we'd rather earn your trust than your money. One class is a transaction. A second class is the start of something.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== BOOKING FORM ===== -->
+  <section class="booking fade-in" id="booking">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Ready for round two?</h2>
+        <p>Fill in the details and we'll take care of the rest.</p>
+      </div>
+
+      <div class="form-card">
+        <form id="bookingForm" novalidate>
+          <!-- Name -->
+          <div class="form-group">
+            <label for="name" class="required">Full Name</label>
+            <input type="text" id="name" name="name" required placeholder="Your full name" autocomplete="name" />
+            <div class="error-msg">Please enter your name.</div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email" class="required">Email Address</label>
+            <input type="email" id="email" name="email" required placeholder="your@email.com" autocomplete="email" />
+            <div class="error-msg">Please enter a valid email address.</div>
+          </div>
+
+          <!-- Phone -->
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="For your confirmation and reminders" autocomplete="tel" />
+          </div>
+
+          <!-- Preferred Date/Time -->
+          <div class="form-group">
+            <label for="classTime">Preferred Class Date &amp; Time</label>
+            <input type="text" id="classTime" name="classTime" placeholder="e.g. Thursday evening, around 6pm" />
+          </div>
+
+          <!-- Notes -->
+          <div class="form-group">
+            <label for="notes">Anything we should know?</label>
+            <textarea id="notes" name="notes" placeholder="Injuries? Nerves? Just want to say hi?"></textarea>
+          </div>
+
+          <!-- Hidden honeypot -->
+          <input type="text" name="_gotcha" style="display:none;" />
+
+          <button type="submit" class="btn btn-block">Book My Second First Class</button>
+        </form>
+        <p class="form-note">We'll send you a confirmation via email and SMS. Your data is safe with us.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHAT TO EXPECT ===== -->
+  <section class="expect fade-in" id="expect">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Here's exactly what happens when you arrive</h2>
+        <p>No guesswork. No surprises. Just a great experience from the moment you walk in.</p>
+      </div>
+
+      <div class="expect-steps">
+        <div class="expect-step">
+          <div class="num">1</div>
+          <div class="content">
+            <h3>Walk in. You'll be greeted by name.</h3>
+            <p>We'll have your booking ready. No standing around wondering where to go.</p>
+          </div>
+        </div>
+        <div class="expect-step">
+          <div class="num">2</div>
+          <div class="content">
+            <h3>A coach shows you around.</h3>
+            <p>Changing rooms, water station, where to put your things. No assumptions. No "you should know this."</p>
+          </div>
+        </div>
+        <div class="expect-step">
+          <div class="num">3</div>
+          <div class="content">
+            <h3>Meet your FlexHaus buddy.</h3>
+            <p>A real member who volunteered to help first-timers feel welcome. They've been exactly where you are.</p>
+          </div>
+        </div>
+        <div class="expect-step">
+          <div class="num">4</div>
+          <div class="content">
+            <h3>Take the class at your pace.</h3>
+            <p>Modify everything. Ask questions. The only expectation is that you move your body and enjoy it.</p>
+          </div>
+        </div>
+        <div class="expect-step">
+          <div class="num">5</div>
+          <div class="content">
+            <h3>Coach checks in after class.</h3>
+            <p>Not a sales pitch. Just "How did that feel?" and "What would make the next one even better?"</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <p class="brand">FlexHaus Gym</p>
+      <p>[Address Line 1]</p>
+      <p>[City, Postcode]</p>
+      <p>[Phone Number]</p>
+      <div class="social-links">
+        <a href="#" target="_blank" rel="noopener">Instagram</a>
+        <a href="#" target="_blank" rel="noopener">Facebook</a>
+        <a href="#" target="_blank" rel="noopener">TikTok</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== THANK YOU MODAL ===== -->
+  <div class="modal-overlay" id="thankYouModal">
+    <div class="modal-box">
+      <div class="icon">&#10024;</div>
+      <h2>Thank you, <span id="modalName">friend</span>!</h2>
+      <p>You're booked for your Second First Class at FlexHaus Gym. You'll receive an SMS confirmation shortly. A coach will say hello before your class, and your buddy will be ready to meet you at the door.</p>
+      <p>If anything changes, just reply to your confirmation text. A real human will respond.</p>
+      <p><strong>See you soon.</strong></p>
+      <button class="btn" onclick="closeModal()">Got it</button>
+    </div>
+  </div>
+
+  <script>
+    // ===== FADE-IN ON SCROLL =====
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    fadeEls.forEach(el => observer.observe(el));
+
+    // ===== STICKY CTA (mobile only) =====
+    const stickyCta = document.getElementById('stickyCta');
+    const heroSection = document.getElementById('hero');
+    let heroPassed = false;
+
+    function checkSticky() {
+      if (window.innerWidth <= 767) {
+        const heroBottom = heroSection.getBoundingClientRect().bottom;
+        if (heroBottom < 0) {
+          if (!heroPassed) {
+            stickyCta.style.display = 'block';
+            heroPassed = true;
+          }
+        } else {
+          stickyCta.style.display = 'none';
+          heroPassed = false;
+        }
+      } else {
+        stickyCta.style.display = 'none';
+      }
+    }
+
+    window.addEventListener('scroll', checkSticky);
+    window.addEventListener('resize', checkSticky);
+    checkSticky();
+
+    // ===== FORM HANDLING =====
+    const form = document.getElementById('bookingForm');
+    const modal = document.getElementById('thankYouModal');
+    const modalName = document.getElementById('modalName');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      let valid = true;
+
+      // Validate required fields
+      const name = document.getElementById('name');
+      const email = document.getElementById('email');
+      const nameGroup = name.closest('.form-group');
+      const emailGroup = email.closest('.form-group');
+
+      // Name
+      if (!name.value.trim()) {
+        nameGroup.classList.add('invalid');
+        valid = false;
+      } else {
+        nameGroup.classList.remove('invalid');
+      }
+
+      // Email
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email.value.trim() || !emailPattern.test(email.value.trim())) {
+        emailGroup.classList.add('invalid');
+        valid = false;
+      } else {
+        emailGroup.classList.remove('invalid');
+      }
+
+      if (!valid) return;
+
+      // Show thank-you modal
+      modalName.textContent = name.value.trim();
+      modal.classList.add('active');
+      form.reset();
+
+      // Optionally post to Formspree
+      // Uncomment and replace YOUR_FORM_ID below to enable form submission:
+      // const formData = new FormData(form);
+      // fetch('https://formspree.io/f/YOUR_FORM_ID', {
+      //   method: 'POST',
+      //   body: formData,
+      //   headers: { 'Accept': 'application/json' }
+      // }).catch(err => console.log('Form submission deferred:', err));
+
+      // Scroll to top of modal
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    function closeModal() {
+      modal.classList.remove('active');
+    }
+
+    // Close modal on overlay click
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) closeModal();
+    });
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
+    });
+  </script>
+
+</body>
+</html>
